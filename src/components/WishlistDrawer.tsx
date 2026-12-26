@@ -1,6 +1,7 @@
 import React from 'react';
-import { X, Heart, Trash2, ShoppingBag, ArrowRight } from 'lucide-react';
+import { X, Heart, Trash2, ShoppingBag, Tag, CheckCircle2 } from 'lucide-react';
 import { Product } from '../types';
+import { BRAND_LOGO, AUTO_BUNDLE_OFFERS } from '../data/products';
 
 interface WishlistDrawerProps {
   isOpen: boolean;
@@ -8,6 +9,7 @@ interface WishlistDrawerProps {
   wishlistProducts: Product[];
   onRemoveFromWishlist: (product: Product) => void;
   onMoveToCart: (product: Product) => void;
+  saleSecondsLeft: number;
 }
 
 export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
@@ -15,9 +17,13 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
   onClose,
   wishlistProducts,
   onRemoveFromWishlist,
-  onMoveToCart
+  onMoveToCart,
+  saleSecondsLeft
 }) => {
   if (!isOpen) return null;
+
+  const mins = String(Math.floor(saleSecondsLeft / 60)).padStart(2, '0');
+  const secs = String(saleSecondsLeft % 60).padStart(2, '0');
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
@@ -29,13 +35,16 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
 
       {/* Drawer */}
       <div className="relative w-full max-w-md bg-white h-full shadow-2xl flex flex-col z-10 animate-in slide-in-from-right duration-300">
-        <div className="px-6 py-5 border-b border-stone-200 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Heart className="w-5 h-5 text-rose-600 fill-rose-600" />
-            <h2 className="text-lg font-bold text-stone-900">Saved Wishlist</h2>
-            <span className="text-xs text-stone-500 font-mono tabular-nums">
-              ({wishlistProducts.length} items)
-            </span>
+        <div className="px-6 py-4 border-b border-stone-200 flex items-center justify-between bg-stone-50">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <img src={BRAND_LOGO} alt="Kidzzone" className="h-7 w-auto object-contain shrink-0" />
+            <span aria-hidden="true" className="text-stone-300">|</span>
+            <div className="flex items-center gap-1.5 min-w-0">
+              <h2 className="text-sm sm:text-base font-bold text-stone-900 whitespace-nowrap">Wishlist</h2>
+              <span className="text-xs text-stone-500 font-mono tabular-nums whitespace-nowrap">
+                ({wishlistProducts.length})
+              </span>
+            </div>
           </div>
           <button
             onClick={onClose}
@@ -118,6 +127,55 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
               </button>
             </div>
           )}
+        </div>
+
+        {/* Sticky Bottom Offers Section */}
+        <div className="border-t border-orange-100 bg-gradient-to-b from-amber-50/60 to-white px-5 py-4 space-y-3 shrink-0">
+          {/* Compact Synced Pastel Pink Countdown Header */}
+          <div className="rounded-xl bg-[#ffedf7] border border-[#f9cbe3] px-4 py-3 flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <div className="text-sm font-extrabold text-[#ff66b2] leading-tight">
+                Buy 3 Get 2 Free
+              </div>
+              <div className="text-[11px] font-medium text-[#d85a9b] mt-0.5 truncate">
+                Buy 2 Get 1 Free &amp; Buy 5 Get 3 Free
+              </div>
+            </div>
+            <div className="flex items-center gap-1 font-sans tabular-nums shrink-0 text-[#6c5ce7] font-bold text-base">
+              <span>00</span>
+              <span>:</span>
+              <span>{mins}</span>
+              <span>:</span>
+              <span>{secs}</span>
+            </div>
+          </div>
+
+          {/* Automatic Offers List (no Apply button needed) */}
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <div className="flex items-center gap-1.5 text-[11px] font-bold text-stone-700 uppercase tracking-wider">
+                <Tag className="w-3.5 h-3.5 text-orange-600" />
+                <span>Auto-Applied Offers</span>
+              </div>
+              <span className="text-[10px] font-semibold text-emerald-700">All products</span>
+            </div>
+            <div className="grid grid-cols-1 gap-1.5">
+              {AUTO_BUNDLE_OFFERS.map((offer) => (
+                <div
+                  key={offer.id}
+                  className="w-full px-3 py-2 rounded-lg border border-orange-100 bg-white flex items-center justify-between gap-2"
+                >
+                  <div className="min-w-0">
+                    <div className="text-xs font-bold text-orange-600">
+                      {offer.title}
+                    </div>
+                    <div className="text-[11px] text-stone-500 truncate">{offer.rule}</div>
+                  </div>
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </div>

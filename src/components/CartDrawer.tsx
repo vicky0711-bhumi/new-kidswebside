@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
-import { X, Trash2, ShoppingBag, ArrowRight, Tag, Check, Truck } from 'lucide-react';
+import React from 'react';
+import { X, Trash2, ShoppingBag, ArrowRight, Tag, Truck, CheckCircle2 } from 'lucide-react';
 import { CartItem } from '../types';
-import { STORE_PROMOS } from '../data/products';
+import { calculatePromoDiscount, BRAND_LOGO, AUTO_BUNDLE_OFFERS } from '../data/products';
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -11,8 +11,9 @@ interface CartDrawerProps {
   onRemoveItem: (id: string) => void;
   onProceedToCheckout: () => void;
   appliedPromo: string | null;
-  onApplyPromo: (code: string) => boolean;
-  onRemovePromo: () => void;
+  saleSecondsLeft: number;
+  onApplyPromo?: (code: string) => boolean;
+  onRemovePromo?: () => void;
 }
 
 export const CartDrawer: React.FC<CartDrawerProps> = ({
@@ -23,53 +24,24 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   onRemoveItem,
   onProceedToCheckout,
   appliedPromo,
-  onApplyPromo,
-  onRemovePromo
+  saleSecondsLeft
 }) => {
-  const [promoInput, setPromoInput] = useState('');
-  const [promoError, setPromoError] = useState('');
-  const [promoSuccess, setPromoSuccess] = useState('');
-
   if (!isOpen) return null;
+
+  const mins = String(Math.floor(saleSecondsLeft / 60)).padStart(2, '0');
+  const secs = String(saleSecondsLeft % 60).padStart(2, '0');
 
   const FREE_SHIPPING_THRESHOLD = 499;
   const subtotal = items.reduce((acc, item) => acc + item.product.price * item.quantity, 0);
 
-  // Discount calculation
-  let discountAmount = 0;
-  let isFreeShippingCode = false;
-
-  if (appliedPromo) {
-    const promo = STORE_PROMOS.find(p => p.code.toUpperCase() === appliedPromo.toUpperCase());
-    if (promo) {
-      if (promo.discountPercent) {
-        discountAmount = (subtotal * promo.discountPercent) / 100;
-      }
-      if (promo.freeShipping) {
-        isFreeShippingCode = true;
-      }
-    }
-  }
+  // Automatic bundle + optional extra promo discount calculation
+  const { discountAmount, isFreeShippingCode, bundleHint, autoOfferLabel, freeItemsCount } =
+    calculatePromoDiscount(items, subtotal, appliedPromo);
 
   const shippingFee = (subtotal >= FREE_SHIPPING_THRESHOLD || isFreeShippingCode || subtotal === 0) ? 0 : 49;
   const total = Math.max(0, subtotal - discountAmount + shippingFee);
   const remainingForFreeShip = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
   const freeShipPercent = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
-
-  const handleApplyPromo = (e: React.FormEvent) => {
-    e.preventDefault();
-    setPromoError('');
-    setPromoSuccess('');
-    if (!promoInput.trim()) return;
-
-    const success = onApplyPromo(promoInput.trim());
-    if (success) {
-      setPromoSuccess(`Coupon "${promoInput.toUpperCase()}" applied!`);
-      setPromoInput('');
-    } else {
-      setPromoError('Invalid coupon code. Try "RIVAKIDS" for 20% off.');
-    }
-  };
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
@@ -82,13 +54,16 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
       {/* Drawer Surface */}
       <div className="relative w-full max-w-md bg-white h-full shadow-2xl flex flex-col z-10 animate-in slide-in-from-right duration-300">
         {/* Header */}
-        <div className="px-6 py-5 border-b border-stone-200 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <ShoppingBag className="w-5 h-5 text-orange-600" />
-            <h2 className="text-lg font-bold text-stone-900">Your Shopping Bag</h2>
-            <span className="text-xs text-stone-500 font-mono tabular-nums">
-              ({items.reduce((sum, item) => sum + item.quantity, 0)} items)
-            </span>
+        <div className="px-6 py-4 border-b border-stone-200 flex items-center justify-between bg-stone-50">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <img src={BRAND_LOGO} alt="Kidzzone" className="h-7 w-auto object-contain shrink-0" />
+            <span aria-hidden="true" className="text-stone-300">|</span>
+            <div className="flex items-center gap-1.5 min-w-0">
+              <h2 className="text-sm sm:text-base font-bold text-stone-900 whitespace-nowrap">Your Bag</h2>
+              <span className="text-xs text-stone-500 font-mono tabular-nums whitespace-nowrap">
+                ({items.reduce((sum, item) => sum + item.quantity, 0)})
+              </span>
+            </div>
           </div>
           <button
             onClick={onClose}
@@ -210,43 +185,39 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
           )}
         </div>
 
-        {/* Footer / Checkout Module */}
-        {items.length > 0 && (
+        {/* Footer / Checkout Module or Empty-Bag Offers */}
+        {items.length > 0 ? (
           <div className="p-6 bg-stone-50 border-t border-stone-200 flex flex-col gap-3">
-            {/* Promo Code Form */}
-            {appliedPromo ? (
-              <div className="flex items-center justify-between px-3 py-2 bg-emerald-50 border border-emerald-200 rounded-lg text-xs">
-                <div className="flex items-center gap-1.5 text-emerald-800 font-medium">
-                  <Tag className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>Promo <strong className="font-mono">{appliedPromo}</strong> active</span>
-                </div>
-                <button
-                  onClick={onRemovePromo}
-                  className="text-stone-400 hover:text-rose-600 font-medium text-[11px] cursor-pointer"
-                >
-                  Remove
-                </button>
+            {/* Auto-Applied Bundle Offer Status + Synced Live Timer */}
+            <div className={`px-3.5 py-2.5 rounded-xl border text-xs space-y-1 ${
+              freeItemsCount > 0
+                ? 'bg-[#ffedf7] border-[#f9cbe3] text-[#b83f81]'
+                : 'bg-[#ffedf7]/80 border-[#f9cbe3] text-[#b83f81]'
+            }`}>
+              <div className="flex items-center justify-between gap-2">
+                <span className="flex items-center gap-1.5 font-bold text-[#ff4fa3] min-w-0 truncate">
+                  <Tag className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">
+                    {autoOfferLabel
+                      ? `${autoOfferLabel} Auto-Applied!`
+                      : 'Buy 3 Get 2 · Buy 2 Get 1 · Buy 5 Get 3 Free'}
+                  </span>
+                </span>
+                <span className="font-sans tabular-nums font-bold text-[#6c5ce7] text-xs shrink-0">
+                  00:{mins}:{secs}
+                </span>
               </div>
-            ) : (
-              <form onSubmit={handleApplyPromo} className="flex gap-2">
-                <input
-                  type="text"
-                  value={promoInput}
-                  onChange={(e) => setPromoInput(e.target.value)}
-                  placeholder="Coupon code (e.g. RIVAKIDS)"
-                  className="flex-1 px-3 py-1.5 text-xs bg-white border border-stone-200 rounded-lg uppercase placeholder-normal placeholder-stone-400 focus:outline-none focus:border-orange-500"
-                />
-                <button
-                  type="submit"
-                  className="px-3.5 py-1.5 rounded-lg bg-stone-900 text-white text-xs font-semibold hover:bg-stone-800 transition-colors cursor-pointer"
-                >
-                  Apply
-                </button>
-              </form>
-            )}
-
-            {promoError && <p className="text-[11px] text-rose-600">{promoError}</p>}
-            {promoSuccess && <p className="text-[11px] text-emerald-600 flex items-center gap-1"><Check className="w-3 h-3" /> {promoSuccess}</p>}
+              <div className="flex items-center justify-between gap-2">
+                {bundleHint && (
+                  <p className="text-[11px] text-[#b83f81]">{bundleHint}</p>
+                )}
+                {freeItemsCount > 0 && (
+                  <span className="font-mono text-[11px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 shrink-0">
+                    -₹{discountAmount.toFixed(0)}
+                  </span>
+                )}
+              </div>
+            </div>
 
             {/* Calculations Breakdown */}
             <div className="space-y-1.5 text-xs pt-1 border-t border-stone-200/60">
@@ -256,7 +227,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               </div>
               {discountAmount > 0 && (
                 <div className="flex justify-between text-emerald-600 font-medium">
-                  <span>Discount ({appliedPromo})</span>
+                  <span>
+                    {autoOfferLabel
+                      ? `Auto Offer (${autoOfferLabel})`
+                      : `Discount (${appliedPromo})`}
+                  </span>
                   <span className="font-mono tabular-nums">-₹{discountAmount.toFixed(0)}</span>
                 </div>
               )}
@@ -283,6 +258,54 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               <span>Proceed to Checkout</span>
               <ArrowRight className="w-4 h-4" />
             </button>
+          </div>
+        ) : (
+          <div className="border-t border-orange-100 bg-gradient-to-b from-amber-50/60 to-white px-5 py-4 space-y-3 shrink-0">
+            {/* Compact Synced Pastel Pink Countdown Card */}
+            <div className="rounded-xl bg-[#ffedf7] border border-[#f9cbe3] px-4 py-3 flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <div className="text-sm font-extrabold text-[#ff66b2] leading-tight">
+                  Buy 3 Get 2 Free
+                </div>
+                <div className="text-[11px] font-medium text-[#d85a9b] mt-0.5 truncate">
+                  Buy 2 Get 1 Free &amp; Buy 5 Get 3 Free
+                </div>
+              </div>
+              <div className="flex items-center gap-1 font-sans tabular-nums shrink-0 text-[#6c5ce7] font-bold text-base">
+                <span>00</span>
+                <span>:</span>
+                <span>{mins}</span>
+                <span>:</span>
+                <span>{secs}</span>
+              </div>
+            </div>
+
+            {/* 3 Automatic Offers List */}
+            <div>
+              <div className="flex items-center justify-between mb-2">
+                <div className="flex items-center gap-1.5 text-[11px] font-bold text-stone-700 uppercase tracking-wider">
+                  <Tag className="w-3.5 h-3.5 text-orange-600" />
+                  <span>Auto-Applied Offers</span>
+                </div>
+                <span className="text-[10px] font-semibold text-emerald-700">All products</span>
+              </div>
+              <div className="grid grid-cols-1 gap-1.5">
+                {AUTO_BUNDLE_OFFERS.map((offer) => (
+                  <div
+                    key={offer.id}
+                    className="w-full px-3 py-2 rounded-lg border border-orange-100 bg-white flex items-center justify-between gap-2"
+                  >
+                    <div className="min-w-0">
+                      <div className="text-xs font-bold text-orange-600">
+                        {offer.title}
+                      </div>
+                      <div className="text-[11px] text-stone-500 truncate">{offer.rule}</div>
+                    </div>
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         )}
       </div>

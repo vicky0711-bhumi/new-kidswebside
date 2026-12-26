@@ -28,15 +28,12 @@ export const Footer: React.FC<FooterProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-stone-800">
           {/* Brand Info */}
           <div className="lg:col-span-4 space-y-4">
-            <div className="flex items-center gap-3">
+            <div className="flex items-center">
               <img
                 src={BRAND_LOGO}
-                alt="riva Kids"
-                className="w-8 h-8 rounded-md object-contain"
+                alt="Kidzzone Logo"
+                className="h-12 sm:h-14 w-auto object-contain bg-transparent"
               />
-              <span className="text-xl font-bold tracking-tight text-white">
-                <span className="text-orange-500">riva</span> Kids
-              </span>
             </div>
 
             <p className="text-xs text-stone-400 leading-relaxed max-w-sm">
@@ -136,15 +133,15 @@ export const Footer: React.FC<FooterProps> = ({
           {/* Newsletter Signup */}
           <div className="lg:col-span-4 space-y-3">
             <h4 className="text-xs font-bold text-white uppercase tracking-wider">
-              Join the riva Kids Club
+              Join the Kidzzone Club
             </h4>
             <p className="text-xs text-stone-400">
-              Subscribe for new drop launches, baby care guides, and an instant <strong>$10 welcome voucher</strong>.
+              Subscribe for new drop launches, baby care guides, and an instant <strong>15% welcome discount</strong>.
             </p>
 
             {subscribed ? (
               <div className="p-3 bg-stone-900 border border-stone-700 rounded-lg text-xs text-stone-200">
-                <span className="text-emerald-400 font-semibold block mb-0.5">Welcome to the riva Kids Family!</span>
+                <span className="text-emerald-400 font-semibold block mb-0.5">Welcome to the Kidzzone Family!</span>
                 Use voucher code <strong className="text-orange-400 font-mono">MOMFIRST</strong> for 15% off at checkout.
               </div>
             ) : (
@@ -175,13 +172,11 @@ export const Footer: React.FC<FooterProps> = ({
         {/* Bottom Bar: Quiet Copyright & Payment Badges */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
           <div>
-            © 2026 riva Kids. All rights reserved. Gentle clothing for growing humans.
+            © 2026 Kidzzone. All rights reserved. Gentle clothing for growing humans.
           </div>
 
           <div className="flex items-center gap-3 text-stone-400 text-[11px] font-mono">
             <span>SSL SECURE</span>
-            <span aria-hidden="true">·</span>
-            <span>CASH ON DELIVERY</span>
             <span aria-hidden="true">·</span>
             <span>CARD & UPI</span>
             <span aria-hidden="true">·</span>

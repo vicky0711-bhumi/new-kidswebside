@@ -12,7 +12,7 @@ export const StoryCraftSection: React.FC = () => {
             <div className="relative rounded-2xl overflow-hidden border border-stone-800 shadow-2xl aspect-4/3">
               <img
                 src={STORY_IMAGE}
-                alt="riva Kids organic cloud cotton baby fabric and natural wooden toy rattle"
+                alt="Kidzzone organic cloud cotton baby fabric and natural wooden toy rattle"
                 className="w-full h-full object-cover object-center"
                 referrerPolicy="no-referrer"
               />
@@ -28,13 +28,13 @@ export const StoryCraftSection: React.FC = () => {
           <div className="lg:col-span-7 space-y-6 text-left">
             <div>
               <div className="text-xs font-semibold tracking-wider text-orange-400 uppercase mb-2">
-                The riva Kids Promise
+                The Kidzzone Promise
               </div>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
                 Baby skin is five times thinner than adult skin. We treat it that way.
               </h2>
               <p className="text-sm sm:text-base text-stone-400 leading-relaxed mt-4">
-                We founded riva Kids because conventional children's clothes are often coated with formaldehyde sizing and chemical brighteners that trigger rashes and eczema. We exclusively use pure, unbleached organic cotton and gentle water-based dyes.
+                We founded Kidzzone because conventional children's clothes are often coated with formaldehyde sizing and chemical brighteners that trigger rashes and eczema. We exclusively use pure, unbleached organic cotton and gentle water-based dyes.
               </p>
             </div>
 

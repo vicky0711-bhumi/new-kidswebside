@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, Heart, Star, Check, ShieldCheck, Truck, RefreshCw, Ruler, ShoppingBag, Baby, Sparkles } from 'lucide-react';
 import { Product } from '../types';
+import { BRAND_LOGO } from '../data/products';
 
 interface ProductDetailModalProps {
   product: Product | null;
@@ -51,7 +52,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
         {/* Top Header */}
         <div className="px-6 py-4 border-b border-stone-200 flex items-center justify-between bg-stone-50 shrink-0">
           <div className="flex items-center gap-2 text-xs text-stone-500 font-medium">
-            <span>riva Kids</span>
+            <img src={BRAND_LOGO} alt="Kidzzone" className="h-6 w-auto object-contain shrink-0" />
             <span aria-hidden="true">/</span>
             <span className="capitalize">{product.categoryLabel}</span>
             <span aria-hidden="true">/</span>

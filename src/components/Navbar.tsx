@@ -33,22 +33,15 @@ export const Navbar: React.FC<NavbarProps> = ({
           href="#"
           onClick={(e) => {
             e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            onNavigateSection('home');
           }}
-          className="flex items-center gap-3 whitespace-nowrap shrink-0 group focus:outline-none"
+          className="flex items-center whitespace-nowrap shrink-0 group focus:outline-none"
         >
           <img
             src={BRAND_LOGO}
-            alt="riva Kids Logo"
-            className="w-9 h-9 object-contain rounded-md transition-transform group-hover:scale-105"
-            onError={(e) => {
-              (e.target as HTMLElement).style.display = 'none';
-            }}
+            alt="Kidzzone Logo"
+            className="h-11 sm:h-13 w-auto object-contain bg-transparent transition-transform group-hover:scale-105"
           />
-          <span className="text-2xl font-bold tracking-tight">
-            <span className="text-orange-600">riva</span>{' '}
-            <span className="text-stone-900">Kids</span>
-          </span>
         </a>
 
         {/* Zone 2: 4-5 Clean single-line text navigation links */}

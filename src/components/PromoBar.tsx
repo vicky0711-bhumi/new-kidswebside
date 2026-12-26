@@ -7,11 +7,9 @@ interface PromoBarProps {
 
 const TICKER_ITEMS = [
   { icon: '⭐', text: 'Loved by Happy Parents', highlight: false },
-  { icon: '🎁', text: 'Buy 3 Get 1 FREE', highlight: true, code: 'BUY3GET1' },
-  { icon: '🚚', text: 'Free Shipping Over ₹499', highlight: false },
-  { icon: '💯', text: 'Easy Returns & Swaps', highlight: false },
-  { icon: '⭐', text: 'Loved by Happy Parents', highlight: false },
-  { icon: '🎁', text: 'Buy 3 Get 1 FREE', highlight: true, code: 'BUY3GET1' },
+  { icon: '🎁', text: 'Buy 2 Get 1 FREE', highlight: true, code: 'BUY2GET1' },
+  { icon: '🎉', text: 'Buy 3 Get 2 FREE', highlight: true, code: 'BUY3GET2' },
+  { icon: '🔥', text: 'Buy 5 Get 3 FREE', highlight: true, code: 'BUY5GET3' },
   { icon: '🚚', text: 'Free Shipping Over ₹499', highlight: false },
   { icon: '💯', text: 'Easy Returns & Swaps', highlight: false }
 ];
@@ -21,11 +19,7 @@ export const PromoBar: React.FC<PromoBarProps> = ({ onApplyCode }) => {
 
   const handleClickOffer = (code?: string) => {
     if (!code) return;
-    navigator.clipboard.writeText(code);
-    if (onApplyCode) {
-      onApplyCode(code);
-    }
-    setToastMessage(`Coupon ${code} applied at checkout!`);
+    setToastMessage('Auto-applied in your bag on all products — no code needed!');
     setTimeout(() => setToastMessage(null), 2500);
   };
 

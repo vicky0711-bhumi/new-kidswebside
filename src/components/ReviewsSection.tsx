@@ -4,7 +4,7 @@ import { REVIEWS_HIGHLIGHTS } from '../data/products';
 
 export const ReviewsSection: React.FC = () => {
   return (
-    <section className="bg-stone-50 py-16 border-b border-stone-200">
+    <section className="bg-amber-50/50 py-16 border-b border-orange-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <div className="flex items-center justify-center gap-1.5 text-amber-500 mb-2">
@@ -16,10 +16,10 @@ export const ReviewsSection: React.FC = () => {
             </span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900">
-            Worn & Loved Across the Country
+            Loved by Happy Parents & Kids
           </h2>
           <p className="text-sm text-stone-500 mt-2">
-            Read unedited feedback from real customers wearing riva Cloth every day.
+            Real reviews from parents across India dressing their kids in Kidzzone every day.
           </p>
         </div>
 
@@ -28,7 +28,7 @@ export const ReviewsSection: React.FC = () => {
           {REVIEWS_HIGHLIGHTS.map((review) => (
             <div
               key={review.id}
-              className="bg-white p-6 rounded-xl border border-stone-200/90 shadow-2xs flex flex-col justify-between"
+              className="bg-white p-6 rounded-xl border border-orange-100/90 shadow-2xs flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">

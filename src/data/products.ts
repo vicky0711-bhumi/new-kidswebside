@@ -17,7 +17,7 @@ export const HERO_BANNERS: BannerSlide[] = [
     image: '/assets/aistudio/3_29629b49.jpg',
     title: 'Summer Style for Little Stars',
     subtitle: 'Fresh cotton sets, playful prints & everyday comfort',
-    tag: 'Buy 3 Get 1 FREE',
+    tag: 'Buy 2 Get 1 FREE',
     actionText: 'Shop Summer Collection',
     categoryTarget: 'sets'
   },
@@ -41,7 +41,7 @@ export const HERO_BANNERS: BannerSlide[] = [
   }
 ];
 
-export const BRAND_LOGO = '/assets/aistudio/android-chrome-192x192_201a84c3.png';
+export const BRAND_LOGO = '/assets/aistudio/kidzzone-logo_2585fb97.png';
 export const STORY_IMAGE = '/src/assets/images/story_kids_gentle_cotton_1798279289426.jpg';
 
 export const INITIAL_PRODUCTS: Product[] = [
@@ -288,37 +288,483 @@ export const INITIAL_PRODUCTS: Product[] = [
       'Grows softer and fluffier with every laundry cycle'
     ],
     careInstructions: 'Machine wash warm. Tumble dry low to restore natural crinkle texture.'
+  },
+  {
+    id: 'riva-kid-08',
+    name: 'Printed Cotton Shirt & Shorts Set',
+    category: 'sets',
+    categoryLabel: 'Shirt & Shorts',
+    gender: 'boys',
+    ageGroup: '2-4Y',
+    price: 299,
+    originalPrice: 599,
+    discountPercent: 50,
+    image: '/src/assets/images/product_kids_linen_dress_1798279286485.jpg',
+    rating: 4.8,
+    reviewsCount: 142,
+    description: 'Breezy half-sleeve cotton shirt paired with soft elastic shorts, tailored for sunny playtime and family outings.',
+    fabric: '100% Breathable Poplin Cotton',
+    fit: 'Relaxed summer fit with soft waistband',
+    sizes: ['12-18M', '2T', '3T', '4T', '5-6Y'],
+    colors: [
+      { name: 'Cream Leaf', hex: '#fef3c7' },
+      { name: 'Sky Blue', hex: '#93c5fd' }
+    ],
+    isNew: true,
+    isBestSeller: true,
+    isSale: true,
+    inStock: true,
+    stockCount: 28,
+    features: [
+      'Skin-friendly natural cotton weave',
+      'Easy button-down front placket',
+      'Soft encased elastic shorts waistband'
+    ],
+    careInstructions: 'Machine wash cold with gentle detergent.'
+  },
+  {
+    id: 'riva-kid-09',
+    name: 'Soft Cloud Zip-Up Baby Sleepsuit',
+    category: 'rompers',
+    categoryLabel: 'Baby Rompers',
+    gender: 'unisex',
+    ageGroup: '0-24M',
+    price: 399,
+    originalPrice: 549,
+    discountPercent: 27,
+    image: '/src/assets/images/product_kids_cotton_romper_1798279287584.jpg',
+    rating: 4.9,
+    reviewsCount: 119,
+    description: 'Full-length stretch cotton sleepsuit designed for cozy naps and fuss-free nighttime diaper changes.',
+    fabric: '100% Organic Interlock Cotton',
+    fit: 'Snug safe sleep fit with foldover mittens',
+    sizes: ['0-3M', '3-6M', '6-12M', '12-18M'],
+    colors: [
+      { name: 'Oatmeal', hex: '#f5f0e8' },
+      { name: 'Dusty Peach', hex: '#fed7aa' }
+    ],
+    isNew: true,
+    isBestSeller: true,
+    isSale: true,
+    inStock: true,
+    stockCount: 22,
+    features: [
+      'Concealed zipper chin guard',
+      'Tagless printed neck care label',
+      'Foldover scratch mittens'
+    ],
+    careInstructions: 'Machine wash warm. Tumble dry low.'
+  },
+  {
+    id: 'riva-kid-10',
+    name: 'Playground Utility Cargo Dungarees',
+    category: 'overalls',
+    categoryLabel: 'Denim Dungarees',
+    gender: 'boys',
+    ageGroup: '4-8Y',
+    price: 549,
+    originalPrice: 799,
+    discountPercent: 31,
+    image: '/src/assets/images/product_kids_denim_overalls_1798279286493.jpg',
+    rating: 4.7,
+    reviewsCount: 83,
+    description: 'Durable yet ultra-soft washed twill dungarees built with extra knee reinforcement and spacious pockets.',
+    fabric: '98% Combed Cotton Twill, 2% Elastane',
+    fit: 'Comfort straight leg with adjustable straps',
+    sizes: ['3T', '4T', '5-6Y', '7-8Y'],
+    colors: [
+      { name: 'Indigo Wash', hex: '#475569' },
+      { name: 'Sand Khaki', hex: '#d6d3d1' }
+    ],
+    isNew: false,
+    isBestSeller: true,
+    isSale: true,
+    inStock: true,
+    stockCount: 17,
+    features: [
+      'Adjustable metal clasps for growing kids',
+      'Side snap openings for quick dressing',
+      'Pre-washed for buttery softness'
+    ],
+    careInstructions: 'Machine wash cold inside-out.'
+  },
+  {
+    id: 'riva-kid-11',
+    name: 'Hand-Loom Cotton Knit Cardigan',
+    category: 'knitwear',
+    categoryLabel: 'Knit Sweaters',
+    gender: 'unisex',
+    ageGroup: '2-4Y',
+    price: 499,
+    originalPrice: 699,
+    discountPercent: 29,
+    image: '/src/assets/images/product_kids_knit_cardigan_1798279289459.jpg',
+    rating: 4.8,
+    reviewsCount: 76,
+    description: 'Lightweight textured cotton knit ideal for breezy evenings, AC rooms, and festive layering.',
+    fabric: '100% Combed Cotton Knit',
+    fit: 'Relaxed layering silhouette',
+    sizes: ['12-18M', '2T', '3T', '4T'],
+    colors: [
+      { name: 'Warm Cream', hex: '#fdfbf7' },
+      { name: 'Sage Mist', hex: '#94a395' }
+    ],
+    isNew: true,
+    isBestSeller: true,
+    isSale: true,
+    inStock: true,
+    stockCount: 15,
+    features: [
+      'Natural coconut buttons',
+      'Zero-itch breathable yarn',
+      'Shape-retaining ribbed cuffs'
+    ],
+    careInstructions: 'Gentle cold wash. Dry flat.'
+  },
+  {
+    id: 'riva-kid-12',
+    name: 'Everyday Alphabet Cotton Tee & Short',
+    category: 'sets',
+    categoryLabel: 'Shirt & Shorts',
+    gender: 'unisex',
+    ageGroup: '2-4Y',
+    price: 249,
+    originalPrice: 499,
+    discountPercent: 50,
+    image: '/src/assets/images/hero_kids_clothing_1798279289030.jpg',
+    rating: 4.9,
+    reviewsCount: 164,
+    description: 'Cheerful printed cotton shirt teamed with comfy denim-look soft shorts for everyday wear.',
+    fabric: '100% Bio-Washed Soft Cotton',
+    fit: 'Easy movement everyday fit',
+    sizes: ['12-18M', '2T', '3T', '4T', '5-6Y'],
+    colors: [
+      { name: 'Butter Cream', hex: '#fef9c3' },
+      { name: 'Mint Aqua', hex: '#a7f3d0' }
+    ],
+    isNew: true,
+    isBestSeller: true,
+    isSale: true,
+    inStock: true,
+    stockCount: 32,
+    features: [
+      'Non-fading water-based prints',
+      'Soft stretch waist shorts',
+      'Breathable all-day summer comfort'
+    ],
+    careInstructions: 'Machine wash cold.'
+  },
+  {
+    id: 'riva-kid-13',
+    name: 'Blossom Flutter Sleeve Cotton Frock',
+    category: 'dresses',
+    categoryLabel: 'Girls Dresses',
+    gender: 'girls',
+    ageGroup: '2-4Y',
+    price: 429,
+    originalPrice: 599,
+    discountPercent: 28,
+    image: '/src/assets/images/product_kids_linen_dress_1798279286485.jpg',
+    rating: 4.8,
+    reviewsCount: 95,
+    description: 'Sweet flutter-sleeve summer frock crafted from feather-light combed cotton with smooth interior seams.',
+    fabric: '100% Soft Combed Cotton',
+    fit: 'Twirl-friendly A-line cut',
+    sizes: ['12-18M', '2T', '3T', '4T', '5-6Y'],
+    colors: [
+      { name: 'Honey Yellow', hex: '#fde047' },
+      { name: 'Soft Pink', hex: '#fbcfe8' }
+    ],
+    isNew: false,
+    isBestSeller: false,
+    isSale: true,
+    inStock: true,
+    stockCount: 18,
+    features: [
+      'Smooth cotton lining',
+      'Easy back button closure',
+      'Lightweight summer fabric'
+    ],
+    careInstructions: 'Gentle machine wash cold.'
+  },
+  {
+    id: 'riva-kid-14',
+    name: 'Little Bear Sweatshirt & Jogger Set',
+    category: 'sets',
+    categoryLabel: 'Co-ords & Play Sets',
+    gender: 'boys',
+    ageGroup: '4-8Y',
+    price: 479,
+    originalPrice: 699,
+    discountPercent: 31,
+    image: '/src/assets/images/story_kids_gentle_cotton_1798279289426.jpg',
+    rating: 4.9,
+    reviewsCount: 108,
+    description: 'Matched beige pullover and relaxed jogger pants spun in breathable loop-back French terry.',
+    fabric: '100% Organic Cotton Terry',
+    fit: 'Cozy relaxed athletic fit',
+    sizes: ['2T', '3T', '4T', '5-6Y', '7-8Y'],
+    colors: [
+      { name: 'Beige Sand', hex: '#e7e5e4' },
+      { name: 'Cocoa Brown', hex: '#a8a29e' }
+    ],
+    isNew: true,
+    isBestSeller: false,
+    isSale: true,
+    inStock: true,
+    stockCount: 25,
+    features: [
+      'Soft ribbed ankle cuffs',
+      'Side pockets for small treasures',
+      'Gentle on sensitive skin'
+    ],
+    careInstructions: 'Machine wash cold with like colors.'
+  },
+  {
+    id: 'riva-kid-15',
+    name: 'Striped Organic Henley Play Tee',
+    category: 'tees',
+    categoryLabel: 'Boys & Kids Tees',
+    gender: 'boys',
+    ageGroup: '4-8Y',
+    price: 199,
+    originalPrice: 299,
+    discountPercent: 33,
+    image: '/src/assets/images/product_kids_cotton_romper_1798279287584.jpg',
+    rating: 4.7,
+    reviewsCount: 67,
+    description: 'Soft yarn-dyed henley t-shirt with wooden buttons, perfect to pair with denim or cotton shorts.',
+    fabric: '100% Organic Jersey Cotton',
+    fit: 'Classic relaxed everyday fit',
+    sizes: ['2T', '3T', '4T', '5-6Y', '7-8Y'],
+    colors: [
+      { name: 'Terracotta Stripe', hex: '#c2410c' },
+      { name: 'Stone Grey', hex: '#78716c' }
+    ],
+    isNew: false,
+    isBestSeller: false,
+    isSale: true,
+    inStock: true,
+    stockCount: 30,
+    features: [
+      'Breathable everyday knit',
+      'Reinforced neckline stays flat',
+      'Pre-shrunk fabric'
+    ],
+    careInstructions: 'Machine wash cold.'
+  },
+  {
+    id: 'riva-kid-16',
+    name: 'Cozy Heirloom Knitted Baby Sweater',
+    category: 'knitwear',
+    categoryLabel: 'Knit Sweaters',
+    gender: 'unisex',
+    ageGroup: '0-24M',
+    price: 529,
+    originalPrice: 749,
+    discountPercent: 29,
+    image: '/src/assets/images/product_kids_knit_cardigan_1798279289459.jpg',
+    rating: 4.9,
+    reviewsCount: 54,
+    description: 'Chunky soft knit pullover designed to keep babies warm without overheating during chilly mornings.',
+    fabric: '100% Combed Hypoallergenic Cotton',
+    fit: 'Roomy comfort fit for layering',
+    sizes: ['0-3M', '3-6M', '6-12M', '12-18M', '18-24M'],
+    colors: [
+      { name: 'Sage Leaf', hex: '#7b9578' },
+      { name: 'Oat Milk', hex: '#f5f0e8' }
+    ],
+    isNew: true,
+    isBestSeller: false,
+    isSale: true,
+    inStock: true,
+    stockCount: 12,
+    features: [
+      'Soft ribbed crew collar',
+      'Easy stretch shoulder opening',
+      'Washable without pilling'
+    ],
+    careInstructions: 'Gentle wash cold. Lay flat to dry.'
   }
 ];
 
-export const STORE_PROMOS = [
+export const AUTO_BUNDLE_OFFERS = [
+  {
+    id: 'buy-3-get-2',
+    title: 'Buy 3 Get 2 Free',
+    rule: 'Select 5 items · 2 lowest-priced items FREE',
+    buyQty: 3,
+    freeQty: 2
+  },
+  {
+    id: 'buy-2-get-1',
+    title: 'Buy 2 Get 1 Free',
+    rule: 'Select 3 items · 1 lowest-priced item FREE',
+    buyQty: 2,
+    freeQty: 1
+  },
+  {
+    id: 'buy-5-get-3',
+    title: 'Buy 5 Get 3 Free',
+    rule: 'Select 8 items · 3 lowest-priced items FREE',
+    buyQty: 5,
+    freeQty: 3
+  }
+];
+
+export const STORE_PROMOS: Array<{
+  code: string;
+  discountPercent?: number;
+  buyQty?: number;
+  freeQty?: number;
+  minOrder?: number;
+  freeShipping?: boolean;
+  description: string;
+}> = [
   { code: 'RIVAKIDS', discountPercent: 20, description: 'Flat 20% off all kids & baby clothing' },
-  { code: 'BUY3GET1', discountPercent: 25, description: 'Buy 3 Get 1 Free equivalent (25% off)' },
-  { code: 'KIDS100', discountPercent: 25, minOrder: 800, description: 'Flat ₹100 off on orders above ₹800' },
   { code: 'MOMFIRST', discountPercent: 15, description: 'Extra 15% off for new parents' },
   { code: 'FREESHIP', freeShipping: true, description: 'Free Express Priority Shipping' }
 ];
+
+export function calculateAutoBundleDiscount(
+  items: Array<{ product: { price: number }; quantity: number }>
+): {
+  discountAmount: number;
+  freeItemsCount: number;
+  autoOfferLabel: string | null;
+  bundleHint: string | null;
+} {
+  const unitPrices: number[] = [];
+  for (const item of items) {
+    for (let i = 0; i < item.quantity; i++) {
+      unitPrices.push(item.product.price);
+    }
+  }
+  unitPrices.sort((a, b) => a - b);
+  const totalQty = unitPrices.length;
+
+  if (totalQty === 0) {
+    return {
+      discountAmount: 0,
+      freeItemsCount: 0,
+      autoOfferLabel: null,
+      bundleHint: 'Add 3 items to unlock Buy 2 Get 1 FREE automatically!'
+    };
+  }
+
+  // Compute maximum free items by combining Buy 5 Get 3 (8), Buy 3 Get 2 (5), Buy 2 Get 1 (3)
+  let remaining = totalQty;
+  const groups5 = Math.floor(remaining / 8);
+  remaining -= groups5 * 8;
+  const groups3 = Math.floor(remaining / 5);
+  remaining -= groups3 * 5;
+  const groups2 = Math.floor(remaining / 3);
+  remaining -= groups2 * 3;
+
+  const freeItemsCount = groups5 * 3 + groups3 * 2 + groups2 * 1;
+  const discountAmount = unitPrices.slice(0, freeItemsCount).reduce((sum, price) => sum + price, 0);
+
+  let autoOfferLabel: string | null = null;
+  if (groups5 > 0) {
+    autoOfferLabel = 'Buy 5 Get 3 Free';
+  } else if (groups3 > 0) {
+    autoOfferLabel = 'Buy 3 Get 2 Free';
+  } else if (groups2 > 0) {
+    autoOfferLabel = 'Buy 2 Get 1 Free';
+  }
+
+  let bundleHint: string | null = null;
+  if (totalQty < 3) {
+    const need = 3 - totalQty;
+    bundleHint = `Add ${need} more item${need === 1 ? '' : 's'} to get 1 FREE (Buy 2 Get 1 Free)`;
+  } else if (totalQty < 5) {
+    const need = 5 - totalQty;
+    bundleHint = `1 FREE unlocked! Add ${need} more for Buy 3 Get 2 Free`;
+  } else if (totalQty < 8) {
+    const need = 8 - totalQty;
+    bundleHint = `2 FREE unlocked! Add ${need} more for Buy 5 Get 3 Free`;
+  } else {
+    bundleHint = `${freeItemsCount} item${freeItemsCount === 1 ? '' : 's'} FREE auto-applied!`;
+  }
+
+  return { discountAmount, freeItemsCount, autoOfferLabel, bundleHint };
+}
+
+export function calculatePromoDiscount(
+  items: Array<{ product: { price: number }; quantity: number }>,
+  subtotal: number,
+  appliedPromo: string | null
+): {
+  discountAmount: number;
+  isFreeShippingCode: boolean;
+  bundleHint: string | null;
+  autoOfferLabel: string | null;
+  freeItemsCount: number;
+} {
+  const autoBundle = calculateAutoBundleDiscount(items);
+
+  if (!appliedPromo) {
+    return {
+      discountAmount: autoBundle.discountAmount,
+      isFreeShippingCode: false,
+      bundleHint: autoBundle.bundleHint,
+      autoOfferLabel: autoBundle.autoOfferLabel,
+      freeItemsCount: autoBundle.freeItemsCount
+    };
+  }
+
+  const promo = STORE_PROMOS.find((p) => p.code.toUpperCase() === appliedPromo.toUpperCase());
+  if (!promo) {
+    return {
+      discountAmount: autoBundle.discountAmount,
+      isFreeShippingCode: false,
+      bundleHint: autoBundle.bundleHint,
+      autoOfferLabel: autoBundle.autoOfferLabel,
+      freeItemsCount: autoBundle.freeItemsCount
+    };
+  }
+
+  const promoDiscount = promo.discountPercent ? (subtotal * promo.discountPercent) / 100 : 0;
+  // Apply whichever gives the customer the bigger discount automatically
+  if (autoBundle.discountAmount >= promoDiscount) {
+    return {
+      discountAmount: autoBundle.discountAmount,
+      isFreeShippingCode: Boolean(promo.freeShipping),
+      bundleHint: autoBundle.bundleHint,
+      autoOfferLabel: autoBundle.autoOfferLabel,
+      freeItemsCount: autoBundle.freeItemsCount
+    };
+  }
+
+  return {
+    discountAmount: promoDiscount,
+    isFreeShippingCode: Boolean(promo.freeShipping),
+    bundleHint: autoBundle.bundleHint,
+    autoOfferLabel: null,
+    freeItemsCount: 0
+  };
+}
 
 export const REVIEWS_HIGHLIGHTS = [
   {
     id: 'rev-k1',
     author: 'Priya Sharma',
     location: 'Mumbai, MH',
-    productName: 'Organic Ribbed Baby Romper',
+    productName: 'Printed Cotton Shirt & Shorts Set',
     rating: 5,
-    title: 'Zero rashes on my 4-month-old baby girl!',
-    content: 'My daughter has sensitive eczema-prone skin. Most store clothes cause neck redness, but this ribbed organic cotton from riva Kids is like a second skin. The diaper snaps make 3 AM changes so easy.',
+    title: 'Super soft & comfy for my 4-year-old!',
+    content: 'Most store clothes feel stiff in summer, but this cotton set from Kidzzone is super breathable and soft on kids skin. My son wants to wear it every day.',
     verified: true,
     date: '2 days ago'
   },
   {
     id: 'rev-k2',
-    author: 'Sarah Jenkins',
-    location: 'Denver, CO',
-    productName: 'Toddler Vintage Wash Selvedge Overalls',
+    author: 'Sneha Verma',
+    location: 'Jaipur, RJ',
+    productName: 'Playground Utility Cargo Dungarees',
     rating: 5,
-    title: 'Indestructible playground overalls',
-    content: 'My 3-year-old boy lives on gravel and grass slides. The reinforced knees on these overalls haven’t torn or thinned out at all. Plus the adjustable shoulder straps mean he will wear this for another year.',
+    title: 'Best kids dungarees for playtime',
+    content: 'My 5-year-old boy plays outside all evening. The soft cotton twill and reinforced knees hold up great even after many washes, and the straps adjust as he grows.',
     verified: true,
     date: '5 days ago'
   },
@@ -328,8 +774,8 @@ export const REVIEWS_HIGHLIGHTS = [
     location: 'Ahmedabad, GJ',
     productName: 'Sunlit Tiered Linen Summer Dress',
     rating: 5,
-    title: 'The cutest twirl dress ever',
-    content: 'Ordered for my niece’s 2nd birthday. The honey mustard color is gorgeous in outdoor photos. The pure linen is so breezy in the summer heat and washed without losing shape!',
+    title: 'The cutest twirl dress for kids',
+    content: 'Ordered for my daughter’s 3rd birthday. The honey mustard color looks lovely in photos, the fabric stays cool in the heat, and it kept its shape after washing!',
     verified: true,
     date: '1 week ago'
   }

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { X, CheckCircle, Shield, Truck, CreditCard, Banknote, Smartphone, ArrowRight, Printer } from 'lucide-react';
+import { X, CheckCircle, Shield, Truck, CreditCard, Smartphone, ArrowRight, Printer } from 'lucide-react';
 import { CartItem, Order, OrderCustomer } from '../types';
+import { BRAND_LOGO } from '../data/products';
 
 interface CheckoutModalProps {
   isOpen: boolean;
@@ -36,7 +37,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     city: '',
     state: '',
     postalCode: '',
-    paymentMethod: 'cod',
+    paymentMethod: 'upi',
     orderNotes: ''
   });
 
@@ -129,13 +130,16 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       <div className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-stone-200 overflow-hidden z-10 my-8 animate-in fade-in zoom-in-95 duration-200">
         {/* Header */}
         <div className="px-6 py-4 border-b border-stone-200 flex items-center justify-between bg-stone-50">
-          <div>
-            <h3 className="text-lg font-bold text-stone-900">
-              {step === 'form' ? 'Checkout & Delivery' : 'Order Confirmed'}
-            </h3>
-            <p className="text-xs text-stone-500">
-              {step === 'form' ? 'Secure 256-Bit SSL Encrypted Checkout' : `Order ID: ${createdOrder?.id}`}
-            </p>
+          <div className="flex items-center gap-3">
+            <img src={BRAND_LOGO} alt="Kidzzone" className="h-8 w-auto object-contain shrink-0" />
+            <div className="border-l border-stone-200 pl-3">
+              <h3 className="text-lg font-bold text-stone-900">
+                {step === 'form' ? 'Checkout & Delivery' : 'Order Confirmed'}
+              </h3>
+              <p className="text-xs text-stone-500">
+                {step === 'form' ? 'Secure 256-Bit SSL Encrypted Checkout' : `Order ID: ${createdOrder?.id}`}
+              </p>
+            </div>
           </div>
           <button
             onClick={onClose}
@@ -264,20 +268,20 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 <span>2. Payment Option</span>
               </h4>
 
-              <div className="grid grid-cols-3 gap-3 mb-4">
-                {/* COD Option */}
+              <div className="grid grid-cols-2 gap-3 mb-4">
+                {/* UPI / Instant Option */}
                 <button
                   type="button"
-                  onClick={() => setCustomer({ ...customer, paymentMethod: 'cod' })}
+                  onClick={() => setCustomer({ ...customer, paymentMethod: 'upi' })}
                   className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
-                    customer.paymentMethod === 'cod'
+                    customer.paymentMethod === 'upi'
                       ? 'border-orange-500 bg-orange-50/50 ring-1 ring-orange-500'
                       : 'border-stone-200 hover:border-stone-300'
                   }`}
                 >
-                  <Banknote className="w-5 h-5 text-orange-600 mb-1" />
-                  <div className="text-xs font-bold text-stone-900">Cash on Delivery</div>
-                  <div className="text-[10px] text-stone-500">Pay at doorstep</div>
+                  <Smartphone className="w-5 h-5 text-orange-600 mb-1" />
+                  <div className="text-xs font-bold text-stone-900">UPI / QR Pay</div>
+                  <div className="text-[10px] text-stone-500">Instant app transfer</div>
                 </button>
 
                 {/* Card Option */}
@@ -294,29 +298,9 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   <div className="text-xs font-bold text-stone-900">Card Payment</div>
                   <div className="text-[10px] text-stone-500">Visa / Mastercard</div>
                 </button>
-
-                {/* UPI / Instant Option */}
-                <button
-                  type="button"
-                  onClick={() => setCustomer({ ...customer, paymentMethod: 'upi' })}
-                  className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
-                    customer.paymentMethod === 'upi'
-                      ? 'border-orange-500 bg-orange-50/50 ring-1 ring-orange-500'
-                      : 'border-stone-200 hover:border-stone-300'
-                  }`}
-                >
-                  <Smartphone className="w-5 h-5 text-orange-600 mb-1" />
-                  <div className="text-xs font-bold text-stone-900">UPI / QR Pay</div>
-                  <div className="text-[10px] text-stone-500">Instant app transfer</div>
-                </button>
               </div>
 
               {/* Conditional Payment Fields */}
-              {customer.paymentMethod === 'cod' && (
-                <div className="p-3.5 bg-stone-50 rounded-lg border border-stone-200 text-xs text-stone-600">
-                  <span className="font-semibold text-stone-800">Cash on Delivery selected:</span> You will pay the courier exact cash or scan their UPI QR code upon parcel arrival. Zero upfront card fees.
-                </div>
-              )}
 
               {customer.paymentMethod === 'card' && (
                 <div className="space-y-3 p-4 bg-stone-50 rounded-lg border border-stone-200">
@@ -458,7 +442,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               <div className="flex justify-between border-b border-stone-200 pb-2">
                 <span className="text-stone-500">Payment Method</span>
                 <span className="font-semibold text-stone-900 uppercase">
-                  {createdOrder?.customer.paymentMethod === 'cod' ? 'Cash on Delivery (Doorstep)' : createdOrder?.customer.paymentMethod}
+                  {createdOrder?.customer.paymentMethod === 'upi' ? 'UPI / QR Pay' : 'Card Payment'}
                 </span>
               </div>
               <div className="flex justify-between font-bold text-sm text-stone-900 pt-1">

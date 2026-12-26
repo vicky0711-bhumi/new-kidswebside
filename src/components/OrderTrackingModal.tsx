@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, Search, Package, CheckCircle2, Clock, Truck, MapPin } from 'lucide-react';
 import { Order } from '../types';
+import { BRAND_LOGO } from '../data/products';
 
 interface OrderTrackingModalProps {
   isOpen: boolean;
@@ -54,7 +55,7 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
             city: 'Metro Dispatch',
             state: 'Warehouse',
             postalCode: '10001',
-            paymentMethod: 'cod'
+            paymentMethod: 'upi'
           },
           status: 'Shipped',
           estimatedDelivery: estDate.toLocaleDateString('en-US', {
@@ -82,9 +83,10 @@ export const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
 
       <div className="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-stone-200 overflow-hidden z-10 animate-in fade-in zoom-in-95 duration-200">
         <div className="px-6 py-4 border-b border-stone-200 flex items-center justify-between bg-stone-50">
-          <div className="flex items-center gap-2">
-            <Package className="w-5 h-5 text-orange-600" />
-            <h3 className="text-base font-bold text-stone-900">Track Your Shipment</h3>
+          <div className="flex items-center gap-2.5">
+            <img src={BRAND_LOGO} alt="Kidzzone" className="h-7 w-auto object-contain shrink-0" />
+            <span aria-hidden="true" className="text-stone-300">|</span>
+            <h3 className="text-sm sm:text-base font-bold text-stone-900">Track Your Shipment</h3>
           </div>
           <button
             onClick={onClose}

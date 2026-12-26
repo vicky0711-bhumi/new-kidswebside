@@ -1,51 +1,105 @@
 import React, { useState } from 'react';
-import { Tag, X, Check, HeartHandshake } from 'lucide-react';
+import { Check } from 'lucide-react';
 
 interface PromoBarProps {
   onApplyCode?: (code: string) => void;
 }
 
+const TICKER_ITEMS = [
+  { icon: '⭐', text: 'Loved by Happy Parents', highlight: false },
+  { icon: '🎁', text: 'Buy 3 Get 1 FREE', highlight: true, code: 'BUY3GET1' },
+  { icon: '🚚', text: 'Free Shipping Over ₹499', highlight: false },
+  { icon: '💯', text: 'Easy Returns & Swaps', highlight: false },
+  { icon: '⭐', text: 'Loved by Happy Parents', highlight: false },
+  { icon: '🎁', text: 'Buy 3 Get 1 FREE', highlight: true, code: 'BUY3GET1' },
+  { icon: '🚚', text: 'Free Shipping Over ₹499', highlight: false },
+  { icon: '💯', text: 'Easy Returns & Swaps', highlight: false }
+];
+
 export const PromoBar: React.FC<PromoBarProps> = ({ onApplyCode }) => {
-  const [dismissed, setDismissed] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  if (dismissed) return null;
-
-  const handleCopyCode = () => {
-    navigator.clipboard.writeText('RIVAKIDS');
-    setCopied(true);
+  const handleClickOffer = (code?: string) => {
+    if (!code) return;
+    navigator.clipboard.writeText(code);
     if (onApplyCode) {
-      onApplyCode('RIVAKIDS');
+      onApplyCode(code);
     }
-    setTimeout(() => setCopied(false), 2500);
+    setToastMessage(`Coupon ${code} applied at checkout!`);
+    setTimeout(() => setToastMessage(null), 2500);
   };
 
   return (
-    <div className="bg-stone-900 text-stone-200 text-xs py-2 px-4 border-b border-stone-800 transition-all duration-200">
-      <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-        <div className="flex-1 flex items-center justify-center gap-2 text-center overflow-hidden">
-          <Tag className="w-3.5 h-3.5 text-orange-400 shrink-0" />
-          <span className="truncate">
-            Happy Childhood Offer: Take <strong className="text-white font-semibold">20% OFF</strong> all kids & baby wear with code{' '}
-            <button
-              onClick={handleCopyCode}
-              title="Click to copy and apply code"
-              className="inline-flex items-center gap-1 font-mono font-bold text-orange-400 underline underline-offset-2 hover:text-orange-300 ml-1 cursor-pointer focus:outline-none"
-            >
-              RIVAKIDS
-              {copied ? <Check className="w-3 h-3 text-emerald-400" /> : null}
-            </button>
-            {' '}· 100% GOTS Organic Cotton · Free delivery over $50
-          </span>
+    <aside
+      aria-label="Promotions and store guarantees"
+      className="relative bg-gradient-to-r from-amber-50 via-orange-50 to-amber-50 text-stone-900 text-xs py-2.5 border-b border-orange-200 overflow-hidden select-none shadow-2xs"
+    >
+      {/* Toast Notification when coupon clicked */}
+      {toastMessage && (
+        <div className="absolute inset-x-0 inset-y-0 bg-stone-900 text-white z-20 flex items-center justify-center gap-2 text-xs font-semibold animate-in fade-in duration-200">
+          <Check className="w-4 h-4 text-emerald-400" />
+          <span>{toastMessage}</span>
         </div>
-        <button
-          onClick={() => setDismissed(true)}
-          aria-label="Dismiss banner"
-          className="text-stone-400 hover:text-stone-200 p-0.5 rounded transition-colors shrink-0 cursor-pointer"
-        >
-          <X className="w-3.5 h-3.5" />
-        </button>
+      )}
+
+      {/* Infinite Smooth Continuous Marquee Ticker */}
+      <div className="flex overflow-hidden">
+        <div className="animate-marquee-continuous flex items-center shrink-0">
+          {/* First set of items */}
+          {TICKER_ITEMS.map((item, idx) => (
+            <div
+              key={`a-${idx}`}
+              onClick={() => handleClickOffer(item.code)}
+              className={`flex items-center gap-2 px-6 sm:px-8 text-xs font-medium whitespace-nowrap shrink-0 transition-opacity ${
+                item.code ? 'cursor-pointer hover:opacity-80' : ''
+              }`}
+            >
+              <span className="text-sm select-none" role="img" aria-hidden="true">
+                {item.icon}
+              </span>
+              <span
+                className={
+                  item.highlight
+                    ? 'font-bold text-orange-600 tracking-tight'
+                    : 'text-stone-700 tracking-tight'
+                }
+              >
+                {item.text}
+              </span>
+              <span aria-hidden="true" className="text-stone-300 ml-4">
+                ·
+              </span>
+            </div>
+          ))}
+
+          {/* Duplicate set for 100% seamless, gapless infinite loop */}
+          {TICKER_ITEMS.map((item, idx) => (
+            <div
+              key={`b-${idx}`}
+              onClick={() => handleClickOffer(item.code)}
+              className={`flex items-center gap-2 px-6 sm:px-8 text-xs font-medium whitespace-nowrap shrink-0 transition-opacity ${
+                item.code ? 'cursor-pointer hover:opacity-80' : ''
+              }`}
+            >
+              <span className="text-sm select-none" role="img" aria-hidden="true">
+                {item.icon}
+              </span>
+              <span
+                className={
+                  item.highlight
+                    ? 'font-bold text-orange-600 tracking-tight'
+                    : 'text-stone-700 tracking-tight'
+                }
+              >
+                {item.text}
+              </span>
+              <span aria-hidden="true" className="text-stone-300 ml-4">
+                ·
+              </span>
+            </div>
+          ))}
+        </div>
       </div>
-    </div>
+    </aside>
   );
 };

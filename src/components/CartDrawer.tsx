@@ -32,7 +32,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
   if (!isOpen) return null;
 
-  const FREE_SHIPPING_THRESHOLD = 60;
+  const FREE_SHIPPING_THRESHOLD = 499;
   const subtotal = items.reduce((acc, item) => acc + item.product.price * item.quantity, 0);
 
   // Discount calculation
@@ -51,7 +51,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     }
   }
 
-  const shippingFee = (subtotal >= FREE_SHIPPING_THRESHOLD || isFreeShippingCode || subtotal === 0) ? 0 : 5;
+  const shippingFee = (subtotal >= FREE_SHIPPING_THRESHOLD || isFreeShippingCode || subtotal === 0) ? 0 : 49;
   const total = Math.max(0, subtotal - discountAmount + shippingFee);
   const remainingForFreeShip = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
   const freeShipPercent = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
@@ -105,7 +105,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             <span className="flex items-center gap-1.5 font-medium text-stone-700">
               <Truck className="w-4 h-4 text-orange-600" />
               {remainingForFreeShip > 0
-                ? `Add $${remainingForFreeShip.toFixed(0)} more for Free Express Delivery`
+                ? `Add ₹${remainingForFreeShip.toFixed(0)} more for Free Express Delivery`
                 : 'Unlocked Free Express Delivery!'}
             </span>
             <span className="font-mono text-stone-500">{freeShipPercent}%</span>
@@ -179,11 +179,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     {/* Price */}
                     <div className="text-right">
                       <span className="text-sm font-bold font-mono text-stone-900 tabular-nums">
-                        ${(item.product.price * item.quantity).toFixed(2)}
+                        ₹{(item.product.price * item.quantity).toFixed(0)}
                       </span>
                       {item.product.originalPrice > item.product.price && (
                         <span className="block text-[11px] text-stone-400 line-through font-mono tabular-nums">
-                          ${(item.product.originalPrice * item.quantity).toFixed(2)}
+                          ₹{(item.product.originalPrice * item.quantity).toFixed(0)}
                         </span>
                       )}
                     </div>
@@ -198,7 +198,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               </div>
               <h3 className="text-base font-semibold text-stone-900">Your bag is empty</h3>
               <p className="text-xs text-stone-500 max-w-xs mt-1 mb-6">
-                Explore our Spring/Summer collection crafted from raw linen and organic cotton.
+                Explore our gentle organic cotton baby rompers, summer co-ords, and dungarees.
               </p>
               <button
                 onClick={onClose}
@@ -233,7 +233,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   type="text"
                   value={promoInput}
                   onChange={(e) => setPromoInput(e.target.value)}
-                  placeholder="Coupon code (e.g. RIVA20)"
+                  placeholder="Coupon code (e.g. RIVAKIDS)"
                   className="flex-1 px-3 py-1.5 text-xs bg-white border border-stone-200 rounded-lg uppercase placeholder-normal placeholder-stone-400 focus:outline-none focus:border-orange-500"
                 />
                 <button
@@ -252,23 +252,23 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             <div className="space-y-1.5 text-xs pt-1 border-t border-stone-200/60">
               <div className="flex justify-between text-stone-600">
                 <span>Subtotal</span>
-                <span className="font-mono tabular-nums">${subtotal.toFixed(2)}</span>
+                <span className="font-mono tabular-nums">₹{subtotal.toFixed(0)}</span>
               </div>
               {discountAmount > 0 && (
                 <div className="flex justify-between text-emerald-600 font-medium">
                   <span>Discount ({appliedPromo})</span>
-                  <span className="font-mono tabular-nums">-${discountAmount.toFixed(2)}</span>
+                  <span className="font-mono tabular-nums">-₹{discountAmount.toFixed(0)}</span>
                 </div>
               )}
               <div className="flex justify-between text-stone-600">
                 <span>Shipping</span>
                 <span className="font-mono tabular-nums">
-                  {shippingFee === 0 ? <strong className="text-emerald-600 font-normal">Free</strong> : `$${shippingFee.toFixed(2)}`}
+                  {shippingFee === 0 ? <strong className="text-emerald-600 font-normal">Free</strong> : `₹${shippingFee.toFixed(0)}`}
                 </span>
               </div>
               <div className="flex justify-between text-stone-900 text-sm font-bold pt-2 border-t border-stone-200">
                 <span>Estimated Total</span>
-                <span className="font-mono tabular-nums">${total.toFixed(2)}</span>
+                <span className="font-mono tabular-nums">₹{total.toFixed(0)}</span>
               </div>
             </div>
 

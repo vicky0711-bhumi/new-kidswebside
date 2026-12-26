@@ -138,11 +138,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         <div className="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between gap-2">
           <div className="flex items-baseline gap-2">
             <span className="text-lg font-bold text-stone-900 font-mono tabular-nums">
-              ${product.price}
+              ₹{product.price}
             </span>
             {product.originalPrice > product.price && (
               <span className="text-xs text-stone-400 line-through font-mono tabular-nums">
-                ${product.originalPrice}
+                ₹{product.originalPrice}
               </span>
             )}
           </div>

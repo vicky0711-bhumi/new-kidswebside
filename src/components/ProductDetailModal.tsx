@@ -147,12 +147,12 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               {/* Price Row */}
               <div className="flex items-baseline gap-3 mt-4">
                 <span className="text-3xl font-bold font-mono text-stone-900 tabular-nums">
-                  ${product.price}
+                  ₹{product.price}
                 </span>
                 {product.originalPrice > product.price && (
                   <>
                     <span className="text-base text-stone-400 line-through font-mono tabular-nums">
-                      ${product.originalPrice}
+                      ₹{product.originalPrice}
                     </span>
                     <span className="text-xs font-bold text-orange-600 bg-orange-50 px-2 py-0.5 rounded border border-orange-200 font-mono">
                       -{product.discountPercent}% OFF
@@ -336,7 +336,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   ) : (
                     <>
                       <ShoppingBag className="w-4 h-4 text-orange-400" />
-                      <span>Add to Bag · ${(product.price * quantity).toFixed(2)}</span>
+                      <span>Add to Bag · ₹{(product.price * quantity).toFixed(0)}</span>
                     </>
                   )}
                 </button>

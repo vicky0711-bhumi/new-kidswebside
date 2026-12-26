@@ -81,11 +81,11 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
 
                     <div className="flex items-baseline gap-2 mt-2">
                       <span className="text-sm font-bold font-mono text-stone-900 tabular-nums">
-                        ${product.price}
+                        ₹{product.price}
                       </span>
                       {product.originalPrice > product.price && (
                         <span className="text-xs text-stone-400 line-through font-mono tabular-nums">
-                          ${product.originalPrice}
+                          ₹{product.originalPrice}
                         </span>
                       )}
                     </div>

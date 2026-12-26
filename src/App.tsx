@@ -97,7 +97,7 @@ export default function App() {
   }, [orders]);
 
   // Calculations for Checkout
-  const FREE_SHIPPING_THRESHOLD = 60;
+  const FREE_SHIPPING_THRESHOLD = 499;
   const subtotal = cartItems.reduce((acc, item) => acc + item.product.price * item.quantity, 0);
 
   let discountAmount = 0;
@@ -115,7 +115,7 @@ export default function App() {
     }
   }
 
-  const shippingFee = (subtotal >= FREE_SHIPPING_THRESHOLD || isFreeShippingCode || subtotal === 0) ? 0 : 5;
+  const shippingFee = (subtotal >= FREE_SHIPPING_THRESHOLD || isFreeShippingCode || subtotal === 0) ? 0 : 49;
   const total = Math.max(0, subtotal - discountAmount + shippingFee);
 
   // Cart operations
@@ -256,10 +256,17 @@ export default function App() {
 
       {/* Main Content Area */}
       <main className="flex-1">
-        {/* 3. Hero Section with High-Fidelity Campaign Photo & Proof Strip */}
+        {/* 3. Hero Section with 3 Full-Size Banner Carousel */}
         <Hero
-          onShopNow={() => handleNavigateSection('catalog')}
-          onExploreDeals={() => handleNavigateSection('deals')}
+          onSelectBanner={(banner) => {
+            if (banner.categoryTarget) {
+              setSelectedCategory(banner.categoryTarget);
+            }
+            if (banner.genderTarget) {
+              setSelectedGender(banner.genderTarget);
+            }
+            document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
+          }}
         />
 
         {/* 4. Product Catalog with Filters & Zero-Pill Product Cards */}

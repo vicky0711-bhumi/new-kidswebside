@@ -1,10 +1,85 @@
 import { Product } from '../types';
 
-export const HERO_IMAGE = '/src/assets/images/hero_kids_clothing_1798279289030.jpg';
-export const STORY_IMAGE = '/src/assets/images/story_kids_gentle_cotton_1798279289426.jpg';
+export interface BannerSlide {
+  id: string;
+  image: string;
+  title: string;
+  subtitle: string;
+  tag: string;
+  actionText: string;
+  categoryTarget?: string;
+  genderTarget?: string;
+}
+
+export const HERO_BANNERS: BannerSlide[] = [
+  {
+    id: 'banner-summer-stars',
+    image: '/assets/aistudio/3_29629b49.jpg',
+    title: 'Summer Style for Little Stars',
+    subtitle: 'Fresh cotton sets, playful prints & everyday comfort',
+    tag: 'Buy 3 Get 1 FREE',
+    actionText: 'Shop Summer Collection',
+    categoryTarget: 'sets'
+  },
+  {
+    id: 'banner-cozy-coords',
+    image: '/assets/aistudio/1_7486cf64.jpg',
+    title: 'Cozy Co-ords, Big Smiles',
+    subtitle: 'Soft sets made for playtime, outings & all-day comfort',
+    tag: 'Best Sellers',
+    actionText: 'Shop Co-ords',
+    categoryTarget: 'sets'
+  },
+  {
+    id: 'banner-boys-arrivals',
+    image: '/assets/aistudio/2_5d8b4948.jpg',
+    title: 'New Arrivals for Boys',
+    subtitle: 'Cute, comfy & camera-ready outfits for every day',
+    tag: 'Starting at ₹179',
+    actionText: 'Explore Boys Collection',
+    genderTarget: 'boys'
+  }
+];
+
 export const BRAND_LOGO = '/assets/aistudio/android-chrome-192x192_201a84c3.png';
+export const STORY_IMAGE = '/src/assets/images/story_kids_gentle_cotton_1798279289426.jpg';
 
 export const INITIAL_PRODUCTS: Product[] = [
+  {
+    id: 'riva-kid-07',
+    name: 'Camera-Ready Daily Graphic Cotton Tee',
+    category: 'tees',
+    categoryLabel: 'Boys & Kids Tees',
+    gender: 'boys',
+    ageGroup: '2-4Y',
+    price: 179,
+    originalPrice: 249,
+    discountPercent: 28,
+    image: '/src/assets/images/hero_kids_clothing_1798279289030.jpg',
+    rating: 4.8,
+    reviewsCount: 230,
+    description: 'Camera-ready breathable everyday graphic tee made with 100% bio-washed combed cotton. Super soft on young skin, non-fading cheerful prints.',
+    fabric: '100% Bio-Washed Combed Cotton (180 GSM)',
+    fit: 'Regular comfy fit with stretchable rib collar',
+    sizes: ['12-18M', '2T', '3T', '4T', '5-6Y', '7-8Y'],
+    colors: [
+      { name: 'Sky Blue', hex: '#60a5fa' },
+      { name: 'Sun Yellow', hex: '#fde047' },
+      { name: 'Olive Green', hex: '#65a30d' }
+    ],
+    isNew: true,
+    isBestSeller: true,
+    isSale: true,
+    inStock: true,
+    stockCount: 40,
+    features: [
+      'Starting at just ₹179 for everyday rotation',
+      'Non-toxic skin-friendly pigment print',
+      'Reinforced shoulder tape',
+      'Zero shrinkage guarantee'
+    ],
+    careInstructions: 'Machine wash cold. Turn inside out before washing.'
+  },
   {
     id: 'riva-kid-01',
     name: 'Organic Ribbed Cotton Baby Romper',
@@ -12,9 +87,9 @@ export const INITIAL_PRODUCTS: Product[] = [
     categoryLabel: 'Baby Rompers',
     gender: 'unisex',
     ageGroup: '0-24M',
-    price: 26,
-    originalPrice: 34,
-    discountPercent: 24,
+    price: 349,
+    originalPrice: 499,
+    discountPercent: 30,
     image: '/src/assets/images/product_kids_cotton_romper_1798279287584.jpg',
     rating: 4.9,
     reviewsCount: 168,
@@ -48,9 +123,9 @@ export const INITIAL_PRODUCTS: Product[] = [
     categoryLabel: 'Girls Dresses',
     gender: 'girls',
     ageGroup: '2-4Y',
-    price: 32,
-    originalPrice: 42,
-    discountPercent: 24,
+    price: 449,
+    originalPrice: 599,
+    discountPercent: 25,
     image: '/src/assets/images/product_kids_linen_dress_1798279286485.jpg',
     rating: 4.8,
     reviewsCount: 112,
@@ -83,9 +158,9 @@ export const INITIAL_PRODUCTS: Product[] = [
     categoryLabel: 'Denim Dungarees',
     gender: 'unisex',
     ageGroup: '2-4Y',
-    price: 38,
-    originalPrice: 50,
-    discountPercent: 24,
+    price: 599,
+    originalPrice: 799,
+    discountPercent: 25,
     image: '/src/assets/images/product_kids_denim_overalls_1798279286493.jpg',
     rating: 4.9,
     reviewsCount: 145,
@@ -117,9 +192,9 @@ export const INITIAL_PRODUCTS: Product[] = [
     categoryLabel: 'Knit Sweaters',
     gender: 'unisex',
     ageGroup: '0-24M',
-    price: 36,
-    originalPrice: 48,
-    discountPercent: 25,
+    price: 549,
+    originalPrice: 749,
+    discountPercent: 27,
     image: '/src/assets/images/product_kids_knit_cardigan_1798279289459.jpg',
     rating: 4.9,
     reviewsCount: 94,
@@ -147,23 +222,23 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'riva-kid-05',
-    name: 'Playtime Cloud Cotton Tee & Shorts Set',
+    name: 'Cozy Co-ords 2-Piece Playtime Set',
     category: 'sets',
-    categoryLabel: 'Play Sets & Basics',
+    categoryLabel: 'Co-ords & Play Sets',
     gender: 'boys',
     ageGroup: '4-8Y',
-    price: 28,
-    originalPrice: 36,
-    discountPercent: 22,
+    price: 499,
+    originalPrice: 699,
+    discountPercent: 29,
     image: '/src/assets/images/hero_kids_clothing_1798279289030.jpg',
     rating: 4.8,
     reviewsCount: 220,
-    description: 'The ultimate daily play combo. A relaxed crewneck tee matched with comfy elastic-drawstring french terry shorts designed for running, jumping, and tree climbing.',
-    fabric: '100% Ring-Spun Organic Cotton (220 GSM Jersey & Terry)',
+    description: 'The ultimate daily play co-ord set. A relaxed crewneck sweatshirt matched with comfy elastic-drawstring joggers designed for running, jumping, and playtime smiles.',
+    fabric: '100% Ring-Spun Organic Cotton (240 GSM Soft Terry)',
     fit: 'Active relaxed fit with non-binding waistband',
     sizes: ['2T', '3T', '4T', '5-6Y', '7-8Y'],
     colors: [
-      { name: 'Forest & Khaki', hex: '#485542' },
+      { name: 'Olive Green Co-ord', hex: '#485542' },
       { name: 'Sunset Terracotta', hex: '#c05c3d' },
       { name: 'Heather Gray', hex: '#9ca3af' }
     ],
@@ -173,9 +248,9 @@ export const INITIAL_PRODUCTS: Product[] = [
     inStock: true,
     stockCount: 35,
     features: [
+      'Featured in Cozy Co-ords collection',
       'Ultra-soft encased elastic waistband with functional tie cord',
-      'Deep side pockets for outdoor rock and pebble treasures',
-      'Stretchy ribbed collar that holds shape over countless laundry loads',
+      'Deep side pockets for outdoor treasures',
       'Non-toxic plant-based reactive dyes'
     ],
     careInstructions: 'Machine wash warm with like colors. Tumble dry medium.'
@@ -187,8 +262,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     categoryLabel: 'Muslin Sleepwear',
     gender: 'unisex',
     ageGroup: '0-24M',
-    price: 34,
-    originalPrice: 44,
+    price: 499,
+    originalPrice: 649,
     discountPercent: 23,
     image: '/src/assets/images/story_kids_gentle_cotton_1798279289426.jpg',
     rating: 5.0,
@@ -218,7 +293,8 @@ export const INITIAL_PRODUCTS: Product[] = [
 
 export const STORE_PROMOS = [
   { code: 'RIVAKIDS', discountPercent: 20, description: 'Flat 20% off all kids & baby clothing' },
-  { code: 'KIDS25', discountPercent: 25, minOrder: 80, description: '25% off nursery & kid orders over $80' },
+  { code: 'BUY3GET1', discountPercent: 25, description: 'Buy 3 Get 1 Free equivalent (25% off)' },
+  { code: 'KIDS100', discountPercent: 25, minOrder: 800, description: 'Flat ₹100 off on orders above ₹800' },
   { code: 'MOMFIRST', discountPercent: 15, description: 'Extra 15% off for new parents' },
   { code: 'FREESHIP', freeShipping: true, description: 'Free Express Priority Shipping' }
 ];

@@ -387,23 +387,23 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               <div className="bg-stone-50 p-4 rounded-xl border border-stone-200 text-xs space-y-1.5">
                 <div className="flex justify-between text-stone-600">
                   <span>Items Total ({items.length} garments)</span>
-                  <span className="font-mono tabular-nums">${subtotal.toFixed(2)}</span>
+                  <span className="font-mono tabular-nums">₹{subtotal.toFixed(0)}</span>
                 </div>
                 {discount > 0 && (
                   <div className="flex justify-between text-emerald-600 font-semibold">
                     <span>Coupon Discount ({appliedPromo})</span>
-                    <span className="font-mono tabular-nums">-${discount.toFixed(2)}</span>
+                    <span className="font-mono tabular-nums">-₹{discount.toFixed(0)}</span>
                   </div>
                 )}
                 <div className="flex justify-between text-stone-600">
                   <span>Delivery Speed</span>
                   <span className="font-mono tabular-nums">
-                    {shippingFee === 0 ? <strong className="text-emerald-600 font-medium">Free Express Delivery</strong> : `$${shippingFee.toFixed(2)}`}
+                    {shippingFee === 0 ? <strong className="text-emerald-600 font-medium">Free Express Delivery</strong> : `₹${shippingFee.toFixed(0)}`}
                   </span>
                 </div>
                 <div className="flex justify-between text-stone-900 text-sm font-bold pt-2 border-t border-stone-200">
                   <span>Amount Payable</span>
-                  <span className="font-mono text-base tabular-nums">${total.toFixed(2)}</span>
+                  <span className="font-mono text-base tabular-nums">₹{total.toFixed(0)}</span>
                 </div>
               </div>
 
@@ -416,7 +416,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   <span>Securing Order...</span>
                 ) : (
                   <>
-                    <span>Place Order · ${total.toFixed(2)}</span>
+                    <span>Place Order · ₹{total.toFixed(0)}</span>
                     <ArrowRight className="w-4 h-4 text-orange-400" />
                   </>
                 )}
@@ -463,7 +463,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               </div>
               <div className="flex justify-between font-bold text-sm text-stone-900 pt-1">
                 <span>Total Paid</span>
-                <span className="font-mono tabular-nums">${createdOrder?.total.toFixed(2)}</span>
+                <span className="font-mono tabular-nums">₹{createdOrder?.total.toFixed(0)}</span>
               </div>
             </div>
 

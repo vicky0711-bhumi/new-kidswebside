@@ -1,0 +1,6 @@
+{
+  "name": "riva Cloth - Modern Apparel & Daily Essentials",
+  "description": "Discover contemporary streetwear, crafted linen shirts, premium denim, and everyday essentials at riva Cloth.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
